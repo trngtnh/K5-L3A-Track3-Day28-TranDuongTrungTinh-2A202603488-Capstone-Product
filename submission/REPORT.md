@@ -1,12 +1,18 @@
-# Báo cáo nhóm · Day 28 Track 3 · C-M3
+# Báo cáo cá nhân · Day 28 Track 3 · C-M3
 
 - **Học viên / mã đề:** Trần Dương Trung Tính / `2A202603488`
-- **Lớp:** Track 3, bộ đề dùng chung L3/L4
+- **Track:** Track 3, bộ đề dùng chung L3/L4
 - **Manifest (8 ký tự đầu của SHA-256):** `3c060835`
+
+## Phạm vi phụ trách
+
+Tôi, Trần Dương Trung Tính, thực hiện bài theo hình thức cá nhân theo hướng dẫn của giảng viên. Tôi dùng MSHV `2A202603488` làm mã đề, phụ trách các đầu ra CP0–CP6 và bàn giao báo cáo, số liệu, kịch bản cùng video dự phòng đã tải lên Drive.
+
+Khi trình bày, tôi tập trung vào hai quyết định kỹ thuật. Quyết định thứ nhất là ưu tiên sửa KNOW theo tỷ lệ số lỗi trên chi phí sửa (30/2). Quyết định thứ hai là giữ cùng khóa chống trùng qua lần thử lại khi máy khách nhận timeout. Ca C-006 ở seed 11 minh họa cả hai quyết định và là trace chính trong hồ sơ cá nhân của tôi. [Phân tích cá nhân](INDIVIDUAL/2202603488.md)
 
 ## 1. Dự đoán
 
-Điền **trước** khi chạy `python run.py all` lần đầu (kiểm bằng `python run.py check CP0`).
+Năm dự đoán được ghi trước lần chạy `python run.py all` đầu tiên trên bộ dữ liệu của mã đề.
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
@@ -76,4 +82,4 @@ Cổng **READY** trong mô phỏng, G0–G7 đều đạt. Cận dưới Wilson 
 4. Dự đoán đúng. Hai lượt model bỏ phần trăm giá trị hàng làm hai ca trượt, dù 118/120 lượt đạt.
 5. Dự đoán đúng trên mã đề này. KNOW vừa nhiều nhất (30 lượt), vừa có tỷ lệ số lượt lỗi trên chi phí sửa cao nhất (15).
 
-Bài nộp theo hình thức cá nhân theo hướng dẫn giảng viên. Bản mã, hồ sơ và demo có sử dụng Codex. Phần [phân tích cá nhân](INDIVIDUAL/2202603488.md) ghi rõ phạm vi sử dụng và cách đối chiếu.
+Phạm vi sử dụng công cụ AI và bằng chứng kiểm tra được ghi ở mục 4 của hồ sơ cá nhân. [Khai báo và kiểm chứng](INDIVIDUAL/2202603488.md#4-khai-báo-dùng-ai)
