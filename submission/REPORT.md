@@ -1,7 +1,7 @@
 # Báo cáo cá nhân · Day 28 Track 3 · C-M3
 
 - **Học viên / mã đề:** Trần Dương Trung Tính / `2A202603488`
-- **Track:** Track 3, bộ đề dùng chung L3/L4
+- **Lớp:** L3A · Track 3
 - **Manifest (8 ký tự đầu của SHA-256):** `3c060835`
 
 ## Phạm vi phụ trách
