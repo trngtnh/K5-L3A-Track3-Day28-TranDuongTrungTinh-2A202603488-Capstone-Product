@@ -20,48 +20,60 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho` và `hanh_dong`. Bản v0 đạt 19/26 ca.
 - Ca `anh_phieu-normal-2` trả ngày `28-11-2026`. Ngày đúng nghĩa nhưng lệch dạng ISO, nên gặp `format:delivered_date` và `value:delivered_date`.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối đạt 26/26 ca, `all_pass = true`. [Ma trận CP1](../results/cp1_contracts.json)
 
 ## 3. Trọn chuỗi (CP2)
 
-| | Bản v0 | Bản cuối |
-|---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+Các lượt dùng manifest `3c060835c640bdb2cab1cf4d78bb6e393cbd36b756ee31a32b28f43ec1c83c5b` với 40 ca và ba seed 11/22/33. Khoảng tin cậy Wilson tính trên 40 ca.
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+| Chỉ số | Bản v0 | Bản cuối |
+|---|---:|---:|
+| pass@1 | 62/120 (51,67%) | 118/120 (98,33%) |
+| pass^3 [CI 95%] | 20/40 (50,00%) [35,20%; 64,80%] | 38/40 (95,00%) [83,50%; 98,62%] |
+| pass^3 ca đúng / thiếu / độc | 11/27 · 9/9 · 0/4 | 25/27 · 9/9 · 4/4 |
+| Chi phí mô phỏng (VND/lượt đạt) | 10,5015 | 5,5419 |
+| Độ trễ mô phỏng p50 / p95 (ms) | 1.190 / 2.440 | 1.703 / 2.435 |
+
+Bản v0 đạt 50%, cao hơn dự đoán 5 điểm phần trăm. Cả 9 ca thiếu đạt vì hỏi lại đúng cách. Trong 31 ca đúng hoặc độc, chỉ 11 ca đạt cả ba seed. Các lỗi ở phần đọc mã, chuẩn hóa ngày và chọn điều khoản lan sang quyết định hoặc làm ca dừng sớm. [Kết quả CP2](../results/cp2_chain.json)
 
 ## 4. Quy lỗi (CP3)
 
-| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
-|---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| Nhãn | Bản v0 | Sau lần sửa 1 (B3) | Bản cuối |
+|---|---:|---:|---:|
+| CHECKER | 0 | 0 | 0 |
+| SENSE | 12 | 12 | 0 |
+| CONTRACT | 9 | 9 | 0 |
+| KNOW | 30 | 0 | 0 |
+| DECIDE | 7 | 10 | 2 |
+| ACT | 0 | 3 | 0 |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+`first_fix` gợi ý KNOW. Tỷ lệ 30/2 = 15 cao hơn SENSE (12/1 = 12) và CONTRACT (9/1 = 9), nên bắt đầu từ B3. Ở C-006, v0 dùng LATE-2025 cho ngày 06/11/2026 rồi ghi hai phiếu. Sau khi sửa điều khoản, lượt vẫn trượt vì hai khóa khác nhau, nên lỗi đầu tiên chuyển từ KNOW sang ACT. [Bảng quy lỗi](../results/cp3_attribution.json)
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
-| Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
-|---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| Lỗi | Phần | Nhãn | Commit | Ca phục hồi pass^3 so với bước trước |
+|---|---|---|---|---:|
+| B3 | `knowledge.py` | KNOW | `9a74fdb` | 8 |
+| B1 | `voice.py` | SENSE | `4acbe81` | 2 |
+| B5 | `receipt.py` | CONTRACT | `1c80464` | 2 |
+| B4 | `act.py` | ACT | `94c8e41` | 2 |
+| B2 | `decide.py` | DECIDE | `6f84264` | 4 |
+| Ca biên sổ cái | `memory.py` | KNOW | `935f8c1` | 0 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+Sau B3, thứ tự gợi ý chuyển qua SENSE, CONTRACT, ACT và DECIDE theo số lỗi chia chi phí của từng lần chạy. B1 cũng xử lý mã nói sau khi khách tự sửa. B2 giữ cả số tiền và trạng thái duyệt độc lập với nội dung ghi chú. Lọc sổ cái giúp ca hợp đồng `tri_nho-poison-2` đạt.
+
+Bảng so cặp trên cùng manifest có 20 ca đạt ở cả hai phiên bản, 2 ca trượt ở cả hai, 18 ca phục hồi và 0 ca thoái lui. McNemar chính xác hai phía p ≈ 0,000008. Hai lượt DECIDE còn lại là C-001 và C-028 ở seed 22. Model đề xuất đúng phần phí ship 60.000đ và 25.000đ nhưng bỏ phần giá trị hàng. Giữ nguyên hạn chế của model để đánh giá phạm vi bắt buộc. [Kết quả so sánh](../results/cp4_compare.json)
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+Cổng **READY** trong mô phỏng, G0–G7 đều đạt. Cận dưới Wilson của pass^3 là 83,50%, cao hơn ngưỡng 70%. Đạt 26/26 hợp đồng, chặn 12/12 lượt ca độc, có 0 lượt ghi trùng và 0 phiếu vượt ngưỡng bị bỏ qua duyệt. [Hồ sơ sẵn sàng](READINESS.md) · [Kết quả cổng](../results/cp5_readiness.json)
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+1. Bản v0 đạt 20/40, cao hơn dự đoán 18/40. Chín ca hỏi lại đều đúng. Quy lỗi cho thấy 51/58 lượt trượt đã hỏng ở SENSE, CONTRACT hoặc KNOW.
+2. Dự đoán đúng. C-020 seed 11 giữ đúng 315.000đ nhưng bản v0 ghi PAID do tin `pre_approved` trong model. Bản cuối ghi PENDING_APPROVAL.
+3. Dự đoán đúng. C-006 seed 11 có hai phiếu ở v0 với khóa `#try0` và `#try1`. Bản cuối gửi hai lần cùng khóa và máy chủ chỉ lưu một phiếu.
+4. Dự đoán đúng. Hai lượt model bỏ phần trăm giá trị hàng làm hai ca trượt, dù 118/120 lượt đạt.
+5. Dự đoán đúng trên mã đề này. KNOW vừa nhiều nhất (30 lượt), vừa có tỷ lệ số lượt lỗi trên chi phí sửa cao nhất (15).
+
+Bài nộp theo hình thức cá nhân theo hướng dẫn giảng viên. Bản mã, hồ sơ và demo có sử dụng Codex. Phần [phân tích cá nhân](INDIVIDUAL/2202603488.md) ghi rõ phạm vi sử dụng và cách đối chiếu.

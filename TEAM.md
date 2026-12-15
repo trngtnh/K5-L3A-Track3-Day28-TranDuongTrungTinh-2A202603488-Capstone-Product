@@ -5,7 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Trần Dương Trung Tính | 202603488 | P1–P5 | Hợp đồng, đo, quy lỗi, sửa sản phẩm, hồ sơ và demo |
+| Trần Dương Trung Tính | 2202603488 | P1–P5 | Hợp đồng, đo, quy lỗi, sửa sản phẩm, hồ sơ và demo |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |

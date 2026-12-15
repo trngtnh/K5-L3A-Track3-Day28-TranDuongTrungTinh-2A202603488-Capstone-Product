@@ -4,8 +4,8 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
-_ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
-_DATE = re.compile(r"^[ 	]*Ngày giao:[ 	]*(\S+)", re.MULTILINE)
+_ID = re.compile(r"^[ \t]*Mã đơn:[ \t]*(DH-\d{3})\b", re.MULTILINE)
+_DATE = re.compile(r"^[ \t]*Ngày giao:[ \t]*(\S+)", re.MULTILINE)
 
 
 def _iso_date(raw: str) -> str | None:
@@ -15,7 +15,6 @@ def _iso_date(raw: str) -> str | None:
         except ValueError:
             continue
     return None
-
 
 
 def parse(blocks: list[dict]) -> dict:
